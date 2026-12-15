@@ -23,6 +23,10 @@ main{width:min(92vw,calc((100dvh - 64px)*4/3));max-width:1000px;margin:0;flex:no
 #clear{left:2%;top:88%;width:15.5%;height:8.2%}
 #next{left:18.1%;top:88%;width:19.8%;height:8.2%}
 #next:disabled{cursor:not-allowed}
+#previous-page:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
 .publication-date{text-align:center;margin:7px 0 0;color:#68728a;font-size:12px;letter-spacing:.02em}
 .publication-date time{font-variant-numeric:tabular-nums}
 @media(max-width:600px){body{padding:6px}.cell{border-width:2px}.sheet{border-radius:7px}.publication-date{font-size:10px;margin-top:5px}}
@@ -31,6 +35,9 @@ main{width:min(92vw,calc((100dvh - 64px)*4/3));max-width:1000px;margin:0;flex:no
 <body>
 <main>
 <div class="sheet" id="sheet">
+<div style="text-align:center; margin-top:12px;">
+<button id="previous-page" disabled>← Previous</button>
+</div>
 <img id="art" alt="Original English with Mark worksheet artwork">
 <div class="inputs" id="inputs"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div>
@@ -88,8 +95,9 @@ function render(){
  });
 }
 document.getElementById('clear').addEventListener('click',()=>{render();holder.children[0].focus()});
-next.addEventListener('click',()=>{q=(q+1)%questions.length;render();holder.children[0].focus()});
-render();
+next.addEventListener('click',()=>{
+ window.location.href='cloze-december-16.html';
+});
 </script>
 </body>
 </html>
