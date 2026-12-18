@@ -29,6 +29,17 @@ main{width:min(100%,1000px,calc(100svh - 24px))}
 .btn:focus-visible{outline:3px solid #eebd32;outline-offset:2px}.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:600px){body{padding:2px}.choice{font-size:clamp(10px,2.42vw,15px)}.answer-entry{padding:0 7px;border-radius:8px;font-size:clamp(10px,2cqw,14px)}.buttons{gap:1.5%}.btn{padding:0 5px;border-radius:8px;font-size:clamp(9px,1.8vw,12px)}.status,.legend{font-size:clamp(11px,2cqw,14px)}}
+.home-link{
+  display:block;
+  margin:8px auto 0;
+  text-align:center;
+  font:600 14px Arial,sans-serif;
+  color:#245b9b;
+  text-decoration:none;
+}
+.home-link:hover{
+  text-decoration:underline;
+}
 </style>
 </head>
 <body>
@@ -47,7 +58,9 @@ main{width:min(100%,1000px,calc(100svh - 24px))}
 <button class="btn" id="next" type="button" disabled aria-label="Next exercise">Next</button>
 </div>
 <p class="sr-only" id="instructions">Type the correct letter or the complete correct sentence. Uppercase and lowercase are accepted. Punctuation is optional. You can type freely across the single line; incorrect words do not stop typing. Correct words turn green and incorrect words turn red. Use Clear to try again.</p>
-</section></main>
+</section>
+<a class="home-link" href="../index/grammar-practice.html">Grammar Home</a>
+</main>
 <script>
 (()=>{
 'use strict';
