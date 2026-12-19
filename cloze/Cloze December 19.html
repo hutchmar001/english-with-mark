@@ -195,7 +195,7 @@ document.getElementById("art").src = artwork;
         } else if (event.key === "ArrowRight" && index < fields.length - 1) {
           fields[index + 1].focus();
         } else if (event.key === "Enter" && solved) {
-          window.location.href = "https://english-with-mark.onrender.com/Cloze%20December%2019.html";
+          window.location.href = "https://learnengwithmark.com/cloze/Cloze%20December%2019.html";
         }
       });
 
@@ -206,10 +206,10 @@ document.getElementById("art").src = artwork;
 
   document.getElementById("clear").addEventListener("click", () => clearAnswer());
   document.getElementById("previous").addEventListener("click", () => {
-    window.location.href = "https://english-with-mark.onrender.com/Cloze%20December%2018.html";
+    window.location.href = "https://learnengwithmark.com/cloze/Cloze%20December%2018.html";
   });
   nextButton.addEventListener("click", () => {
-    if (solved) window.location.href = "https://english-with-mark.onrender.com/Cloze%20December%2019.html";
+    if (solved) window.location.href = "https://learnengwithmark.com/cloze/Cloze%20December%2019.html";
   });
 
   buildInputs();
