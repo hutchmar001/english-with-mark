@@ -11,6 +11,9 @@ main{width:min(100%,510px);position:relative}
 .puzzle{position:relative;width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .art{display:block;width:100%;height:auto;pointer-events:none}
 .grid-hit{position:absolute;left:7.05%;top:8.4%;width:85.9%;height:55.6%;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);touch-action:none}
+.grid-hit{
+  cursor: crosshair;
+}
 .cell{display:flex;align-items:center;justify-content:center;position:relative;border-radius:50%;color:transparent;font-size:clamp(8px,2.4vw,15px);font-weight:900;cursor:crosshair;touch-action:none}
 .cell.selected{background:rgba(35,190,78,.40);outline:2px solid rgba(0,145,49,.9);color:transparent}
 .cell.wrong{background:rgba(235,35,35,.55);outline:2px solid rgba(190,0,0,.9)}
