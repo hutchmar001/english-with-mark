@@ -105,9 +105,6 @@ main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{
 .controls #previous:disabled{
  cursor: not-allowed;
 }
-.controls #next:disabled {
-    cursor: not-allowed;
-}
 @media(max-width:420px){
  .controls{gap:2%}
  .controls button,.controls a{font-size:9px;padding:0 2px;border-radius:5px}
@@ -129,8 +126,7 @@ main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{
   <nav class="controls" aria-label="Worksheet navigation">
   <button id="clear" type="button">Clear</button>
   <button id="previous" type="button" disabled title="No previous worksheet">Previous</button>
-  <button id="next" type="button" disabled>Next</button>
-  <!-- <a id="next" href="Cloze%20December%2025.html">Next</a> -->
+  <button id="next" type="button" onclick="window.location.href='https://learnengwithmark.com/word-search/Word%20Search%20December%2025.html'">Next</button>
   <button id="solutionToggle" type="button" aria-expanded="false">Show Solution</button>
   </nav>
  </div>
