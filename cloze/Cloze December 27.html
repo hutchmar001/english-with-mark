@@ -138,7 +138,7 @@ function render(){
 }
 document.getElementById('clear').addEventListener('click',()=>{render();holder.children[0].focus()});
 document.getElementById('previous').addEventListener('click',()=>{window.location.href='https://learnengwithmark.com/cloze/Cloze%20December%2020.html'});
-next.addEventListener('click',()=>{window.location.href='https://learnengwithmark.com/cloze/Cloze%20December%2020.html'});
+<button class="hit" id="next" type="button" aria-label="Next worksheet"disabled></button>
 document.addEventListener('keydown',e=>{if(solved&&e.key==='Enter'){window.location.href='https://learnengwithmark.com/cloze/Cloze%20December%2020.html'}});
 render();
 </script>
