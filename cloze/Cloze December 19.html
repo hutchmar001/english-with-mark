@@ -56,7 +56,6 @@ main{width:min(100%,900px,calc((100svh - 72px)*4/3));margin:0 auto}
 #clear{left:4.0%;top:70.0%;width:31.0%;height:9.0%}
 #previous{left:2.2%;top:83.4%;width:18.0%;height:10.0%}
 #next{left:20.8%;top:83.4%;width:17.0%;height:10.0%}
-#previous:disabled,#next:disabled{cursor:not-allowed}
 .home-link{
   display:block;width:max-content;margin:8px auto 0;padding:7px 16px;
   background:#173b5e;color:white;text-decoration:none;
@@ -127,7 +126,6 @@ document.getElementById("art").src = artwork;
   function checkSolved() {
     solved = fields.every((field, index) => field.value.toUpperCase() === answer[index]);
     paint();
-    nextButton.disabled = !solved;
     if (solved) {
       fields.forEach(field => {
         field.readOnly = true;
@@ -145,7 +143,6 @@ document.getElementById("art").src = artwork;
       field.value = "";
       field.classList.remove("correct", "incorrect");
     });
-    nextButton.disabled = true;
     feedback.textContent = "";
     if (focusFirst && fields[0]) fields[0].focus();
   }
