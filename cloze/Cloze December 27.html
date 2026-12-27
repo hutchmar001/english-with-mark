@@ -93,8 +93,12 @@ function render(){
  });
 }
 document.getElementById('clear').addEventListener('click',()=>{render();holder.children[0].focus()});
-document.getElementById('previous').addEventListener('click',()=>{window.location.href='https://english-with-mark.onrender.com/Cloze%20December%2018.html'});
-next.addEventListener('click',()=>{window.location.href='https://english-with-mark.onrender.com/Cloze%20December%2020.html'});
+previousButton.addEventListener("click", () => {
+   window.location.href = "https://learnengwithmark.com/cloze/Cloze%20December%2020.html";
+});
+nextButton.addEventListener("click", () => {
+   window.location.href = "https://learnengwithmark.com/cloze/Cloze%20December%2021.html";
+});
 document.addEventListener('keydown',e=>{if(solved&&e.key==='Enter'){window.location.href='https://english-with-mark.onrender.com/Cloze%20December%2020.html'}});
 render();
 </script>
