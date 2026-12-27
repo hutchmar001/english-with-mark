@@ -67,7 +67,7 @@ main{width:min(100%,900px)}
 #clear{left:4%;top:70%;width:31%;height:9%}
 #previous{left:2.2%;top:83.4%;width:18%;height:10%}
 #next{left:20.8%;top:83.4%;width:17%;height:10%}
-#previous:disabled,#next:disabled{cursor:not-allowed}
+#next:disabled{cursor:not-allowed}
 .home-link{
   display:block;width:max-content;margin:8px auto 0;padding:7px 16px;
   background:#173b5e;color:white;text-decoration:none;
@@ -95,6 +95,8 @@ main{width:min(100%,900px)}
 <a class="home-link" href="../index/cloze-exercises.html">Cloze Home</a>
 </main>
 <script>
+const previousButton = document.getElementById("previous");
+const nextButton = document.getElementById("next");
 const questions=[
  {sentence:"They _____ soccer after school.",word:"PLAY"}
 ];
@@ -137,8 +139,11 @@ function render(){
  });
 }
 document.getElementById('clear').addEventListener('click',()=>{render();holder.children[0].focus()});
-document.getElementById('previous').addEventListener('click',()=>{window.location.href='https://learnengwithmark.com/cloze/Cloze%20December%2020.html'});
+previousButton.addEventListener("click", () => {
+    window.location.href = "./Cloze%20December%2020.html";
+  });
 next.disabled = true;
+  
 render();
 </script>
 </body>
