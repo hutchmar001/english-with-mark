@@ -39,7 +39,18 @@ main.solution-open .controls{width:92%;left:4%}
 .grid-hit{
   cursor: url("../images/green-crosshair.png") 24 24, crosshair;
 }
-.cell{cursor: url("../images/green-crosshair.png") 24 24, crosshair;touch-action:none}
+.cell{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  border-radius:50%;
+  color:transparent;
+  font-size:clamp(8px,2.4vw,15px);
+  font-weight:900;
+  cursor:url("../images/green-crosshair.png") 24 24, crosshair;
+  touch-action:none;
+}
 main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{cursor:none!important}
 .cell.selected{background:rgba(35,190,78,.40);outline:2px solid rgba(0,145,49,.9);color:transparent}
 .cell.wrong{background:rgba(235,35,35,.55);outline:2px solid rgba(190,0,0,.9)}
