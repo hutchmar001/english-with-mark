@@ -93,6 +93,9 @@
     .activity:hover,
     .activity:focus-visible { transform: none; }
   }
+  [disabled] {
+  cursor: not-allowed;
+  }
 </style>
 </head>
 <body>
@@ -108,7 +111,7 @@
       <img src="./images/grammar.webp" alt="Grammar Practice — Choose the right answer">
     </a>
 
-    <a class="activity" href="#" aria-label="Famous Sayings">
+    <a class="activity" href="#" disabled aria-label="Famous Sayings">
       <img src="./images/sayings.webp" alt="Famous Sayings — Explore iconic quotes">
     </a>
 
@@ -116,7 +119,7 @@
       <img src="./images/word-search.webp" alt="Word Searches — Find the hidden words">
     </a>
 
-    <a class="activity" href="#" aria-label="Verb Tenses">
+    <a class="activity" href="#" disabled aria-label="Verb Tenses">
       <img src="./images/verb-tenses.webp" alt="Verb Tenses — Learn the twelve verb tenses">
     </a>
   </section>
