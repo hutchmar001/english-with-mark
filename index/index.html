@@ -92,13 +92,58 @@
     .activity { transition: none; }
     .activity:hover,
     .activity:focus-visible { transform: none; }
-  }
-
+  
+  footer {
+  margin: 24px 0 0;
+  color: #71859a;
+  font-size: .9rem;
+  text-align: center;
+ }
+ 
+ footer p {
+   margin: 8px 0;
+ }
+ 
+ footer a {
+   display: inline;
+   padding: 0;
+   color: #1c5b8a;
+   text-decoration: none;
+   font-weight: 600;
+ }
+ 
+ footer a:hover {
+   text-decoration: underline;
+ }
+   
  .activity.disabled {
   pointer-events: none;
   cursor: not-allowed;
   opacity: 0.65;
   }
+
+  footer {
+  margin: 24px 0 0;
+  color: #71859a;
+  font-size: .9rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 8px 0;
+}
+
+footer a {
+  display: inline;
+  padding: 0;
+  color: #1c5b8a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
  
 </style>
 </head>
@@ -128,7 +173,19 @@
     </a>
   </section>
 
-  <footer>More activities coming soon.</footer>
+  <footer>
+  <p>
+    <a href="https://www.facebook.com/markhtutor/" target="_blank" rel="noopener noreferrer">
+      Follow me on Facebook
+    </a>
+    <span> | </span>
+    <a href="mailto:markhutchison+tutoring@gmail.com">
+      Email me
+    </a>
+  </p>
+
+  <p>© 2026 English with Mark. All rights reserved.</p>
+  </footer>
 </main>
 </body>
 </html>
