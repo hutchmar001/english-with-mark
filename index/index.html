@@ -1,11 +1,15 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English with Mark</title>
+
 <style>
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   body {
     margin: 0;
@@ -41,14 +45,17 @@
     border: 3px solid #1675c5;
     border-radius: 18px;
     background: #fff;
-    box-shadow: 0 4px 0 #0d4e8d, 0 7px 14px rgba(23, 59, 103, .14);
+    box-shadow: 0 4px 0 #0d4e8d,
+                0 7px 14px rgba(23, 59, 103, .14);
     transition: transform .18s ease, box-shadow .18s ease;
+    cursor: pointer;
   }
 
   .activity:hover,
   .activity:focus-visible {
     transform: translateY(-3px);
-    box-shadow: 0 6px 0 #0d4e8d, 0 10px 18px rgba(23, 59, 103, .2);
+    box-shadow: 0 6px 0 #0d4e8d,
+                0 10px 18px rgba(23, 59, 103, .2);
     outline: none;
   }
 
@@ -60,132 +67,186 @@
     background: #e0f0ff;
   }
 
-  /* Center the two lower cards while keeping all five cards identical in size. */
-  .activity:nth-child(4) { grid-column: 2 / span 2; }
-  .activity:nth-child(5) { grid-column: 4 / span 2; }
+  /* Unavailable activities */
+  .activity[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  .activity[aria-disabled="true"]:hover,
+  .activity[aria-disabled="true"]:focus-visible {
+    transform: none;
+    box-shadow: 0 4px 0 #0d4e8d,
+                0 7px 14px rgba(23, 59, 103, .14);
+  }
+
+  /* Center the two lower cards */
+  .activity:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+
+  .activity:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
 
   footer {
-    margin: 20px 0 0;
+    margin: 24px 0 0;
     color: #71859a;
     font-size: .9rem;
     text-align: center;
   }
 
+  footer p {
+    margin: 8px 0;
+  }
+
+  footer a {
+    display: inline;
+    padding: 0;
+    color: #1c5b8a;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
   @media (max-width: 650px) {
-    body { padding: 14px 10px; }
-    .activities { gap: 10px; }
-    .activity { grid-column: span 3; }
-    .activity:nth-child(4) { grid-column: 1 / span 3; }
-    .activity:nth-child(5) { grid-column: 4 / span 3; }
-    .hero { border-radius: 9px; }
+    body {
+      padding: 14px 10px;
+    }
+
+    .activities {
+      gap: 10px;
+    }
+
+    .activity {
+      grid-column: span 3;
+    }
+
+    .activity:nth-child(4) {
+      grid-column: 1 / span 3;
+    }
+
+    .activity:nth-child(5) {
+      grid-column: 4 / span 3;
+    }
+
+    .hero {
+      border-radius: 9px;
+    }
   }
 
   @media (max-width: 420px) {
-    .activities { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .activities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .activity,
     .activity:nth-child(4),
-    .activity:nth-child(5) { grid-column: auto; }
-    .activity:nth-child(5) { grid-column: 1 / span 2; width: 50%; justify-self: center; }
+    .activity:nth-child(5) {
+      grid-column: auto;
+    }
+
+    .activity:nth-child(5) {
+      grid-column: 1 / span 2;
+      width: 50%;
+      justify-self: center;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .activity { transition: none; }
+    .activity {
+      transition: none;
+    }
+
     .activity:hover,
-    .activity:focus-visible { transform: none; }
+    .activity:focus-visible {
+      transform: none;
+    }
   }
-  
-  footer {
-  margin: 24px 0 0;
-  color: #71859a;
-  font-size: .9rem;
-  text-align: center;
- }
- 
- footer p {
-   margin: 8px 0;
- }
- 
- footer a {
-   display: inline;
-   padding: 0;
-   color: #1c5b8a;
-   text-decoration: none;
-   font-weight: 600;
- }
- 
- footer a:hover {
-   text-decoration: underline;
- }
-   
- .activity.disabled {
-  cursor: not-allowed !important;
-  opacity: 0.65;
-  }
-
-  footer {
-  margin: 24px 0 0;
-  color: #71859a;
-  font-size: .9rem;
-  text-align: center;
-}
-
-footer p {
-  margin: 8px 0;
-}
-
-footer a {
-  display: inline;
-  padding: 0;
-  color: #1c5b8a;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-footer a:hover {
-  text-decoration: underline;
-}
- 
 </style>
 </head>
+
 <body>
 <main>
-  <img class="hero" src="./images/header.webp" alt="English with Mark, with New York and London landmarks">
+
+  <img class="hero"
+       src="./images/header.webp"
+       alt="English with Mark, with New York and London landmarks">
 
   <section class="activities" aria-label="English learning activities">
-    <a class="activity" href="/index/cloze-exercises.html" aria-label="Cloze Exercises">
-      <img src="./images/cloze.webp" alt="Cloze Exercises — Complete the sentences">
+
+    <a class="activity"
+       href="/index/cloze-exercises.html"
+       aria-label="Cloze Exercises">
+      <img src="./images/cloze.webp"
+           alt="Cloze Exercises — Complete the sentences">
     </a>
 
-    <a class="activity" href="/index/grammar-practice.html" aria-label="Grammar Practice">
-      <img src="./images/grammar.webp" alt="Grammar Practice — Choose the right answer">
+    <a class="activity"
+       href="/index/grammar-practice.html"
+       aria-label="Grammar Practice">
+      <img src="./images/grammar.webp"
+           alt="Grammar Practice — Choose the right answer">
     </a>
 
-    <a class="activity disabled" href="#" aria-label="Famous Sayings">
-      <img src="./images/sayings.webp" alt="Famous Sayings — Explore iconic quotes">
+    <a class="activity"
+       href="#"
+       aria-disabled="true"
+       tabindex="-1"
+       aria-label="Famous Sayings">
+      <img src="./images/sayings.webp"
+           alt="Famous Sayings — Explore iconic quotes">
     </a>
 
-    <a class="activity" href="/index/word-searches.html" aria-label="Word Searches">
-      <img src="./images/word-search.webp" alt="Word Searches — Find the hidden words">
+    <a class="activity"
+       href="/index/word-searches.html"
+       aria-label="Word Searches">
+      <img src="./images/word-search.webp"
+           alt="Word Searches — Find the hidden words">
     </a>
 
-    <a class="activity disabled" href="#" aria-label="Verb Tenses">
-      <img src="./images/verb-tenses.webp" alt="Verb Tenses — Learn the twelve verb tenses">
+    <a class="activity"
+       href="#"
+       aria-disabled="true"
+       tabindex="-1"
+       aria-label="Verb Tenses">
+      <img src="./images/verb-tenses.webp"
+           alt="Verb Tenses — Learn the twelve verb tenses">
     </a>
+
   </section>
 
   <footer>
-  <p>
-    <a href="https://www.facebook.com/markhtutor/" target="_blank" rel="noopener noreferrer">
-      Follow me on Facebook
-    </a>
-    <span> | </span>
-    <a href="mailto:hutchmar001+tutoring@gmail.com">
-      Email me
-    </a>
-  </p>
+    <p>
+      <a href="https://www.facebook.com/markhtutor/"
+         target="_blank"
+         rel="noopener noreferrer">
+        Follow me on Facebook
+      </a>
 
-  <p>© 2026 English with Mark. All rights reserved.</p>
+      <span> | </span>
+
+      <a href="mailto:hutchmar001+tutoring@gmail.com">
+        Email me
+      </a>
+    </p>
+
+    <p>© 2026 English with Mark. All rights reserved.</p>
   </footer>
+
 </main>
+
+<script>
+  document.querySelectorAll('.activity[aria-disabled="true"]')
+    .forEach(card => {
+      card.addEventListener('click', event => {
+        event.preventDefault();
+      });
+    });
+</script>
+
 </body>
 </html>
