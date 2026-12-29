@@ -80,9 +80,17 @@ function words(s){return s.toLowerCase().match(/[a-z0-9']+/g)||[];}
 function caretOffset(root){const sel=getSelection();if(!sel||!sel.rangeCount)return root.textContent.length;const range=sel.getRangeAt(0);const pre=range.cloneRange();pre.selectNodeContents(root);pre.setEnd(range.endContainer,range.endOffset);return pre.toString().length;}
 function restoreCaret(root,offset){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node,remaining=offset,last=null;while((node=walker.nextNode())){last=node;if(remaining<=node.textContent.length){const r=document.createRange();r.setStart(node,remaining);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return;}remaining-=node.textContent.length;}if(last){const r=document.createRange();r.selectNodeContents(last);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}}
 function alignedFlags(actual) {
+  let sequenceIntact = true;
+
   return actual.map((word, i) => {
-    return i < expected.length && word === expected[i];
+    const good = sequenceIntact &&
+                 i < expected.length &&
+                 word === expected[i];
+
+    if (!good) sequenceIntact = false;
+    return good;
   });
+}
 function render(raw,caret){
   input.replaceChildren();
   if(!raw){return;}
