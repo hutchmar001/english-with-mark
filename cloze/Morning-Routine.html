@@ -71,6 +71,7 @@ main{width:min(100%,900px,calc((100svh - 72px)*4/3));margin:0 auto}
   .cell{font-size:clamp(20px,5.2vw,34px)}
   .feedback{font-size:clamp(9px,2vw,12px)}
 }
+#next:disabled{cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -201,10 +202,7 @@ document.getElementById("art").src = artwork;
 
   document.getElementById("clear").addEventListener("click", () => clearAnswer());
   document.getElementById("previous").addEventListener("click", () => {
-    window.location.href = "./Before-Bedtime.html";
-  });
-  nextButton.addEventListener("click", () => {
-    window.location.href = "./Saturday-Chores.html";
+    window.location.href = "./Before-Dinner.html";
   });
 
   buildInputs();
