@@ -48,11 +48,14 @@
     box-shadow: 0 4px 0 #0d4e8d,
                 0 7px 14px rgba(23, 59, 103, .14);
     transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  a.activity {
     cursor: pointer;
   }
 
-  .activity:hover,
-  .activity:focus-visible {
+  a.activity:hover,
+  a.activity:focus-visible {
     transform: translateY(-3px);
     box-shadow: 0 6px 0 #0d4e8d,
                 0 10px 18px rgba(23, 59, 103, .2);
@@ -68,13 +71,16 @@
   }
 
   /* Unavailable activities */
-  .activity[aria-disabled="true"] {
+  .activity.unavailable {
     cursor: not-allowed;
     opacity: 0.65;
   }
 
-  .activity[aria-disabled="true"]:hover,
-  .activity[aria-disabled="true"]:focus-visible {
+  .activity.unavailable * {
+    cursor: not-allowed;
+  }
+
+  .activity.unavailable:hover {
     transform: none;
     box-shadow: 0 4px 0 #0d4e8d,
                 0 7px 14px rgba(23, 59, 103, .14);
@@ -178,6 +184,7 @@
 
   <section class="activities" aria-label="English learning activities">
 
+    <!-- Cloze Exercises -->
     <a class="activity"
        href="/index/cloze-exercises.html"
        aria-label="Cloze Exercises">
@@ -185,6 +192,7 @@
            alt="Cloze Exercises — Complete the sentences">
     </a>
 
+    <!-- Grammar Practice -->
     <a class="activity"
        href="/index/grammar-practice.html"
        aria-label="Grammar Practice">
@@ -192,15 +200,14 @@
            alt="Grammar Practice — Choose the right answer">
     </a>
 
-    <a class="activity"
-       href="#"
-       aria-disabled="true"
-       tabindex="-1"
-       aria-label="Famous Sayings">
+    <!-- Famous Sayings: Coming Soon -->
+    <div class="activity unavailable"
+         aria-label="Famous Sayings — Coming Soon">
       <img src="./images/sayings.webp"
            alt="Famous Sayings — Explore iconic quotes">
-    </a>
+    </div>
 
+    <!-- Word Searches -->
     <a class="activity"
        href="/index/word-searches.html"
        aria-label="Word Searches">
@@ -208,14 +215,12 @@
            alt="Word Searches — Find the hidden words">
     </a>
 
-    <a class="activity"
-       href="#"
-       aria-disabled="true"
-       tabindex="-1"
-       aria-label="Verb Tenses">
+    <!-- Verb Tenses: Coming Soon -->
+    <div class="activity unavailable"
+         aria-label="Verb Tenses — Coming Soon">
       <img src="./images/verb-tenses.webp"
            alt="Verb Tenses — Learn the twelve verb tenses">
-    </a>
+    </div>
 
   </section>
 
@@ -238,15 +243,5 @@
   </footer>
 
 </main>
-
-<script>
-  document.querySelectorAll('.activity[aria-disabled="true"]')
-    .forEach(card => {
-      card.addEventListener('click', event => {
-        event.preventDefault();
-      });
-    });
-</script>
-
 </body>
 </html>
