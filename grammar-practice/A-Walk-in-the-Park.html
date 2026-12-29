@@ -79,7 +79,10 @@ function plain(){return input.textContent.replace(/\u00a0/g,' ').replace(/\n/g,'
 function words(s){return s.toLowerCase().match(/[a-z0-9']+/g)||[];}
 function caretOffset(root){const sel=getSelection();if(!sel||!sel.rangeCount)return root.textContent.length;const range=sel.getRangeAt(0);const pre=range.cloneRange();pre.selectNodeContents(root);pre.setEnd(range.endContainer,range.endOffset);return pre.toString().length;}
 function restoreCaret(root,offset){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node,remaining=offset,last=null;while((node=walker.nextNode())){last=node;if(remaining<=node.textContent.length){const r=document.createRange();r.setStart(node,remaining);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return;}remaining-=node.textContent.length;}if(last){const r=document.createRange();r.selectNodeContents(last);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);}}
-function alignedFlags(actual){const n=actual.length,m=expected.length;const dp=Array.from({length:n+1},()=>Array(m+1).fill(0));for(let i=n;i>=0;i--)dp[i][m]=n-i;for(let j=m;j>=0;j--)dp[n][j]=m-j;for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=actual[i]===expected[j]?dp[i+1][j+1]:1+Math.min(dp[i+1][j+1],dp[i+1][j],dp[i][j+1]);let i=0,j=0;const flags=[];while(i<n||j<m){if(i<n&&j<m&&actual[i]===expected[j]&&dp[i][j]===dp[i+1][j+1]){flags.push(true);i++;j++;}else if(j<m&&dp[i][j]===dp[i][j+1]+1){j++;}else if(i<n&&dp[i][j]===dp[i+1][j]+1){flags.push(false);i++;}else if(i<n&&j<m){flags.push(false);i++;j++;}else if(i<n){flags.push(false);i++;}else{j++;}}return flags;}
+function alignedFlags(actual) {
+  return actual.map((word, i) => {
+    return i < expected.length && word === expected[i];
+  });
 function render(raw,caret){
   input.replaceChildren();
   if(!raw){return;}
