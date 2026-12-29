@@ -59,7 +59,18 @@ main{width:min(100%, 900px, calc((100svh - 72px) * 4 / 3))}
 #clear{left:2.75%;top:68.15%;width:32.7%;height:9.35%}
 #previous{left:2.0%;top:81.45%;width:17.55%;height:9.7%}
 #next{left:20.05%;top:81.45%;width:16.65%;height:9.7%}
-.hit:disabled{opacity:.42 !important;cursor:not-allowed;box-shadow:none}
+.hit:disabled {
+  cursor: not-allowed;
+}
+
+.hit:disabled::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 18px;
+  pointer-events: none;
+}
 .home-link{
   display:block;
   width:max-content;
