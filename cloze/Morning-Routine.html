@@ -83,10 +83,12 @@ main{width:min(100%,900px,calc((100svh - 72px)*4/3));margin:0 auto}
 #previous{
   left:0;top:53.5%;width:50.7%;height:43%;
   background:#eaf0fc;
+  font-size:clamp(16px,2vw,30px);
 }
 #next{
   left:53.0%;top:53.5%;width:47.9%;height:43%;
   background:#aee8fb;
+  font-size:clamp(16px,2vw,30px);
 }
 .btn:disabled{opacity:.42;cursor:not-allowed}
 .btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
@@ -106,6 +108,44 @@ main{width:min(100%,900px,calc((100svh - 72px)*4/3));margin:0 auto}
   .feedback{font-size:clamp(9px,2vw,12px)}
 }
 [disabled]{cursor:not-allowed}
+
+.arrow{
+  display:inline-block;
+  top:2px;
+  width:20px;
+  height:13px;
+  position:relative;
+  margin:0 5px;
+  transform:translateY(-1px);
+}
+
+.arrow::before{
+  content:"";
+  position:absolute;
+  left:6px;
+  top:4px;
+  width:14px;
+  height:5px;
+  background:#102d87;
+  border-radius:2px;
+}
+
+.arrow::after{
+  content:"";
+  position:absolute;
+  left:1px;
+  top:0;
+  width:12px;
+  height:13px;
+  background:#102d87;
+  clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+
+.arrow.right{
+  left:2px;
+  transform:scaleX(-1) translateY(-1px);
+}
+
 </style>
 </head>
 <body>
@@ -120,8 +160,8 @@ main{width:min(100%,900px,calc((100svh - 72px)*4/3));margin:0 auto}
     <div class="feedback" id="feedback" aria-live="polite"></div>
     <div class="buttons">
       <button class="btn" id="clear" type="button">Clear</button>
-      <a class="btn" id="previous" href="./Before-Dinner.html" aria-label="Previous exercise">Previous</a>
-      <button class="btn" id="next" type="button" disabled aria-label="Next exercise">Next</button>
+      <a class="btn" id="previous" href="./Before-Dinner.html"><span class="arrow left"></span>Previous</a>
+      <button class="btn" id="next" type="button" disabled>Next<span class="arrow right"></span></button>
     </div>
     <p class="sr-only" id="instructions">Enter one letter in each box to spell BRUSHES. Correct letters turn green and incorrect letters turn red. Use Clear to start over.</p>
   </section>
