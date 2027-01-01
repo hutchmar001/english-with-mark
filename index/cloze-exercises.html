@@ -23,6 +23,7 @@
     h1 { margin: 0 0 8px; color: #173b67; }
     .intro { margin: 0 0 28px; color: #64748b; }
     h2 { margin: 0 0 14px; font-size: 20px; }
+    h3 { cursor:pointer;}
     ul { margin: 0; padding-left: 22px; }
     li { margin: 12px 0; }
     a { color: #245b96; text-decoration: none; }
@@ -32,13 +33,38 @@
       body { padding: 20px 12px; }
       main { padding: 24px 20px; }
     }
-    .worksheet-list li {
+    .list li {
     display: flex;
-    align-items: center;
     }
-    .worksheet-list span {
+    .list span {
     margin-left: auto;
     text-align: right;
+    }
+    /* December color scheme */
+    details summary {
+      background: #173F35;
+      color: #F7EEDF;
+      border: 2px solid #D5B56B;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    details summary:hover {
+      background: #D10F2F;
+    }
+    details a {
+      color: #173F35;
+    }
+    details a:hover {
+      color: #D10F2F;
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    details summary::marker {
+      content: "";
     }
   </style>
 </head>
@@ -46,35 +72,35 @@
   <main>
     <h1>Cloze Exercises</h1>
     <p class="intro">Choose a worksheet to practice your English.</p>
-
-    <h2>Worksheets</h2>    
-    <ul class="worksheet-list">
-      <li>
-        <a href="/cloze/Before-Bedtime.html">Before Bedtime 🌙 📺</a>
-        <span>December 18</span>
-      </li>
-      <li>
-        <a href="/cloze/Daily-Habits.html">Daily Habits ⏰ 📅</a>
-        <span>December 19</span>
-      </li>
-      <li>
-        <a href="/cloze/Saturday-Chores.html">Saturday Chores 🧹 🏠</a>
-        <span>December 20</span>
-      </li>
-      <li>
-        <a href="/cloze/After-School-Sports.html">After-School Sports ⚽ 🎒</a>
-        <span>December 27</span>
-      </li>
-      <li>
-        <a href="/cloze/Before-Dinner.html">Before Dinner 🧼 🍽️</a>
-        <span>December 28</span>
-      </li>
-      <li>
-        <a href="/cloze/Morning-Routine.html">Morning Routine 🪥 ☀️</a>
-        <span>December 29</span>  
-      </li>
-    </ul>
-
+    <details open>
+      <summary>December 2026</summary>
+      <ul class="list">
+        <li>
+          <a href="/cloze/Morning-Routine.html">Morning Routine 🪥 ☀️</a>
+          <span>December 29</span>  
+        </li>
+        <li>
+          <a href="/cloze/Before-Dinner.html">Before Dinner 🧼 🍽️</a>
+          <span>December 28</span>
+        </li>
+        <li>
+          <a href="/cloze/After-School-Sports.html">After-School Sports ⚽ 🎒</a>
+          <span>December 27</span>
+        </li>
+        <li>
+          <a href="/cloze/Saturday-Chores.html">Saturday Chores 🧹 🏠</a>
+          <span>December 20</span>
+        </li>
+        <li>
+          <a href="/cloze/Daily-Habits.html">Daily Habits ⏰ 📅</a>
+          <span>December 19</span>
+        </li>
+        <li>
+          <a href="/cloze/Before-Bedtime.html">Before Bedtime 🌙 📺</a>
+          <span>December 18</span>
+        </li>
+      </ul>
+     </details> 
     <a class="back" href="/index.html">&larr; Back to the home page</a>
   </main>
 </body>
