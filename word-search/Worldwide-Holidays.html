@@ -111,8 +111,6 @@ main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{
  .controls{gap:2%}
  .controls button,.controls a{font-size:9px;padding:0 2px;border-radius:5px}
 }
-
-[disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
 [disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
 </style>
 </head>
@@ -130,7 +128,7 @@ main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{
   <div class="vocab-labels" id="vocabLabels" aria-label="Vocabulary words"></div>
   <nav class="controls" aria-label="Worksheet navigation">
   <button id="clear" type="button">Clear</button>
-  <button id="previous" type="button" >Previous</button>
+  <button id="previous" type="button" onclick="window.location.href='./Worldwide-Holidays.html'">Previous</button>
   <button id="next" type="button" disabled>Next</button>
   <button id="solutionToggle" type="button" aria-expanded="false">Show Solution</button>
   </nav>
