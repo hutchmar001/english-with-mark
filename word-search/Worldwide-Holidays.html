@@ -37,7 +37,7 @@ main.solution-open .controls{width:92%;left:4%}
  }
  main.solution-open .stage{
    padding-bottom:0;
-   margin-bottom:86.5%;
+   margin-bottom: var(--solution-space, 78%);
  }
 }
 
@@ -237,6 +237,24 @@ function celebrate(){
  clearTimeout(fireworksTimer);
  fireworksTimer=setTimeout(()=>fw.replaceChildren(),5000);
 }
+function updateSolutionSpace() {
+    if (window.innerWidth > 700) return;
+
+    const stage = document.querySelector('.stage');
+    const sheet = document.querySelector('.solution-sheet');
+
+    if (!stage || !sheet) return;
+
+    const sheetHeight = sheet.getBoundingClientRect().height;
+    const stageWidth = stage.getBoundingClientRect().width;
+
+    if (!stageWidth || !sheetHeight) return;
+
+    stage.style.setProperty(
+        '--solution-space',
+        `${(sheetHeight / stageWidth) * 100}%`
+    );
+}
 // Centers and widths measured from the printed labels in the supplied 526x701 artwork.
 const labelWords=["CHRISTMAS", "NEW YEARS DAY", "EASTER", "RAMADAN", "EID AL FITR", "EID AL ADHA", "DIWALI", "CHINESE NEW YEAR", "HANUKKAH", "HALLOWEEN", "THANKSGIVING", "CARNIVAL"];
 const labelPositions=[[16.7,74.1,16.5],[39.3,74.1,18.5],[62.4,74.1,15.0],[84.7,74.1,17.5],[16.4,82.8,18.0],[39.4,82.8,17.0],[62.5,82.8,15.0],[85.1,82.8,19.0],[16.3,92.05,18.0],[39.4,92.05,18.0],[62.5,92.05,21.0],[85.1,92.05,17.0]];
@@ -303,6 +321,9 @@ solutionToggle.addEventListener('click',()=>{
   mainEl.classList.remove('cursor-transition-off');
  }
  mainEl.classList.toggle('solution-open',open);
+ if (open) {
+    requestAnimationFrame(updateSolutionSpace);
+}
  solutionToggle.textContent=open?'Hide Solution':'Show Solution';
  solutionToggle.setAttribute('aria-expanded',String(open));
  document.getElementById('solutionSheet').setAttribute('aria-hidden',String(!open));
@@ -322,6 +343,7 @@ document.getElementById('clear').addEventListener('click',()=>{
  finish.classList.remove('show');
  document.getElementById('fireworks').replaceChildren();
 });
+window.addEventListener('resize', updateSolutionSpace);
 </script>
 </body>
 </html>
