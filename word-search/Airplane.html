@@ -240,6 +240,7 @@ function celebrate(){
   for(let i=0;i<12;i++){const p=document.createElement('i');p.style.setProperty('--n',i);p.style.setProperty('--hue',Math.floor(Math.random()*360));burst.appendChild(p)}
   fw.appendChild(burst);
  }
+}
  function updateSolutionSpace() {
     if (window.innerWidth > 700) return;
 
@@ -259,7 +260,7 @@ function celebrate(){
 }
  clearTimeout(fireworksTimer);
  fireworksTimer=setTimeout(()=>fw.replaceChildren(),5000);
-}
+
 const labelXs=[12.55,32.13,50.57,69.58,88.21];
 const labelYs=[74.32,83.31,92.30];
 words.forEach((word,index)=>{
@@ -318,6 +319,9 @@ solutionToggle.addEventListener('click',()=>{
   mainEl.classList.remove('cursor-transition-off');
  }
  mainEl.classList.toggle('solution-open',open);
+ if (open) {
+    requestAnimationFrame(updateSolutionSpace);
+}
  solutionToggle.textContent=open?'Hide Solution':'Show Solution';
  solutionToggle.setAttribute('aria-expanded',String(open));
  document.getElementById('solutionSheet').setAttribute('aria-hidden',String(!open));
@@ -337,6 +341,7 @@ document.getElementById('clear').addEventListener('click',()=>{
  finish.classList.remove('show');
  document.getElementById('fireworks').replaceChildren();
 });
+window.addEventListener('resize', updateSolutionSpace);
 </script>
 </body>
 </html>
