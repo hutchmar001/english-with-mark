@@ -233,7 +233,10 @@ function celebrate(){
   for(let i=0;i<12;i++){const p=document.createElement('i');p.style.setProperty('--n',i);p.style.setProperty('--hue',Math.floor(Math.random()*360));burst.appendChild(p)}
   fw.appendChild(burst);
  }
- function updateSolutionSpace() {
+ clearTimeout(fireworksTimer);
+ fireworksTimer=setTimeout(()=>fw.replaceChildren(),5000);
+}
+function updateSolutionSpace() {
     if (window.innerWidth > 700) return;
 
     const stage = document.querySelector('.stage');
@@ -250,9 +253,6 @@ function celebrate(){
         '--solution-space',
         `${(sheetHeight / stageWidth) * 100}%`
     );
-}
- clearTimeout(fireworksTimer);
- fireworksTimer=setTimeout(()=>fw.replaceChildren(),5000);
 }
 const labelXs=[12.0,32.0,50.0,69.0,88.0];
 const labelYs=[74.32,83.31,92.30];
