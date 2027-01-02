@@ -30,7 +30,10 @@ main.solution-open .controls{width:92%;left:4%}
  main.solution-open{width:min(100%,510px)}
  main.solution-open .puzzle{width:100%}
  main.solution-open .solution-sheet{left:0;top:100%;width:100%;opacity:1}
- main.solution-open .stage{padding-bottom:65.7%}
+ main.solution-open .stage{
+    padding-bottom:0;
+    margin-bottom: var(--solution-space, 78%);
+}
 }
 
 .puzzle{position:relative;width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -230,6 +233,24 @@ function celebrate(){
   for(let i=0;i<12;i++){const p=document.createElement('i');p.style.setProperty('--n',i);p.style.setProperty('--hue',Math.floor(Math.random()*360));burst.appendChild(p)}
   fw.appendChild(burst);
  }
+ function updateSolutionSpace() {
+    if (window.innerWidth > 700) return;
+
+    const stage = document.querySelector('.stage');
+    const sheet = document.querySelector('.solution-sheet');
+
+    if (!stage || !sheet) return;
+
+    const sheetHeight = sheet.getBoundingClientRect().height;
+    const stageWidth = stage.getBoundingClientRect().width;
+
+    if (!stageWidth || !sheetHeight) return;
+
+    stage.style.setProperty(
+        '--solution-space',
+        `${(sheetHeight / stageWidth) * 100}%`
+    );
+}
  clearTimeout(fireworksTimer);
  fireworksTimer=setTimeout(()=>fw.replaceChildren(),5000);
 }
@@ -295,6 +316,9 @@ solutionToggle.addEventListener('click',()=>{
   mainEl.classList.remove('cursor-transition-off');
  }
  mainEl.classList.toggle('solution-open',open);
+ if (open) {
+    requestAnimationFrame(updateSolutionSpace);
+}
  solutionToggle.textContent=open?'Hide Solution':'Show Solution';
  solutionToggle.setAttribute('aria-expanded',String(open));
  document.getElementById('solutionSheet').setAttribute('aria-hidden',String(!open));
@@ -314,6 +338,7 @@ document.getElementById('clear').addEventListener('click',()=>{
  finish.classList.remove('show');
  document.getElementById('fireworks').replaceChildren();
 });
+window.addEventListener('resize', updateSolutionSpace);
 </script>
 </body>
 </html>
