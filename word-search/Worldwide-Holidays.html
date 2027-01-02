@@ -13,7 +13,7 @@ main{width:min(100%,510px);position:relative}
 main{width:min(100%,510px);position:relative;transition:width .72s cubic-bezier(.22,.8,.25,1)}
 .stage{position:relative;width:100%;}
 .puzzle{position:relative;z-index:2;transition:transform .72s cubic-bezier(.22,.8,.25,1)}
-.solution-sheet{position:absolute;z-index:1;left:0;top:0;width:100%;height:64.90%;overflow:hidden;opacity:0;pointer-events:none;transition:left .72s cubic-bezier(.22,.8,.25,1),width .72s cubic-bezier(.22,.8,.25,1),opacity .2s ease}
+.solution-sheet{position:absolute;z-index:1;left:0;top:0;width:100%;height:64.90%;aspect-ratio:526 / 455;aspect-ratio:526 / 455;aspect-ratio:526 / 701;overflow:hidden;opacity:0;pointer-events:none;transition:left .72s cubic-bezier(.22,.8,.25,1),width .72s cubic-bezier(.22,.8,.25,1),opacity .2s ease}
 .solution-crop{position:relative;width:100%;height:100%;overflow:hidden}
 .solution-art{display:block;width:100%;height:auto;pointer-events:none}
 .solution-grid{position:absolute;left:8.10%;top:15.74%;width:83.14%;height:81.97%;display:grid;grid-template-columns:repeat(20,1fr);grid-template-rows:repeat(20,1fr);pointer-events:none}
@@ -29,9 +29,16 @@ main.solution-open .controls{width:92%;left:4%}
 @media(max-width:700px){
  main.solution-open{width:min(100%,510px)}
  main.solution-open .puzzle{width:100%}
- main.solution-open .solution-sheet{left:0;top:100%;width:100%;opacity:1}
- main.solution-open .stage{padding-bottom:64.90%}
- .solution-sheet{height:64.90%}
+ main.solution-open .solution-sheet{
+   left:0;
+   top:100%;
+   width:100%;
+   opacity:1;
+ }
+ main.solution-open .stage{
+   padding-bottom:0;
+   margin-bottom:86.5%;
+ }
 }
 
 .puzzle{position:relative;width:100%;line-height:0;user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -111,6 +118,8 @@ main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{
  .controls{gap:2%}
  .controls button,.controls a{font-size:9px;padding:0 2px;border-radius:5px}
 }
+
+[disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
 [disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
 </style>
 </head>
@@ -128,7 +137,7 @@ main.cursor-transition-off .grid-hit,main.cursor-transition-off .grid-hit .cell{
   <div class="vocab-labels" id="vocabLabels" aria-label="Vocabulary words"></div>
   <nav class="controls" aria-label="Worksheet navigation">
   <button id="clear" type="button">Clear</button>
-  <button id="previous" type="button" onclick="window.location.href='./7-Deadly-Sins-&-7-Heavenly-Virtues.html'">Previous</button>
+  <button id="previous" type="button" >Previous</button>
   <button id="next" type="button" disabled>Next</button>
   <button id="solutionToggle" type="button" aria-expanded="false">Show Solution</button>
   </nav>
